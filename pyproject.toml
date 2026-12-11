@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "msa-features"
+version = "0.1.0"
+description = "MSA feature vectors (basic, entropy, gaps, k-mer, NJ tree, SP and weighted SP) from the sp_alternative project"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/nimrodSerokTAU/msa-features-calc"
+
+[tool.setuptools.packages.find]
+include = ["msa_features*"]
+
+[tool.setuptools.package-data]
+msa_features = ["data/*.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
